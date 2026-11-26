@@ -221,31 +221,6 @@
               "name": "001459.spz",
               "offset": 11437822,
               "length": 1280145
-            },
-            {
-              "name": "001460.spz",
-              "offset": 12717967,
-              "length": 1280335
-            },
-            {
-              "name": "001461.spz",
-              "offset": 13998302,
-              "length": 1282325
-            },
-            {
-              "name": "001462.spz",
-              "offset": 15280627,
-              "length": 1282330
-            },
-            {
-              "name": "001463.spz",
-              "offset": 16562957,
-              "length": 1282538
-            },
-            {
-              "name": "001464.spz",
-              "offset": 17845495,
-              "length": 1282347
             }
           ]
         },
@@ -253,78 +228,108 @@
           "url": "res4/chunk_001.bin",
           "frames": [
             {
-              "name": "001465.spz",
+              "name": "001460.spz",
               "offset": 0,
+              "length": 1280335
+            },
+            {
+              "name": "001461.spz",
+              "offset": 1280335,
+              "length": 1282325
+            },
+            {
+              "name": "001462.spz",
+              "offset": 2562660,
+              "length": 1282330
+            },
+            {
+              "name": "001463.spz",
+              "offset": 3844990,
+              "length": 1282538
+            },
+            {
+              "name": "001464.spz",
+              "offset": 5127528,
+              "length": 1282347
+            },
+            {
+              "name": "001465.spz",
+              "offset": 6409875,
               "length": 1282309
             },
             {
               "name": "001466.spz",
-              "offset": 1282309,
+              "offset": 7692184,
               "length": 1282322
             },
             {
               "name": "001467.spz",
-              "offset": 2564631,
+              "offset": 8974506,
               "length": 1282295
             },
             {
               "name": "001468.spz",
-              "offset": 3846926,
+              "offset": 10256801,
               "length": 1282655
             },
             {
               "name": "001469.spz",
-              "offset": 5129581,
+              "offset": 11539456,
               "length": 1282553
-            },
+            }
+          ]
+        },
+        {
+          "url": "res4/chunk_002.bin",
+          "frames": [
             {
               "name": "001470.spz",
-              "offset": 6412134,
+              "offset": 0,
               "length": 1282583
             },
             {
               "name": "001471.spz",
-              "offset": 7694717,
+              "offset": 1282583,
               "length": 1282593
             },
             {
               "name": "001472.spz",
-              "offset": 8977310,
+              "offset": 2565176,
               "length": 1282294
             },
             {
               "name": "001473.spz",
-              "offset": 10259604,
+              "offset": 3847470,
               "length": 1282554
             },
             {
               "name": "001474.spz",
-              "offset": 11542158,
+              "offset": 5130024,
               "length": 1282783
             },
             {
               "name": "001475.spz",
-              "offset": 12824941,
+              "offset": 6412807,
               "length": 1283299
             },
             {
               "name": "001476.spz",
-              "offset": 14108240,
+              "offset": 7696106,
               "length": 1283282
             },
             {
               "name": "001477.spz",
-              "offset": 15391522,
+              "offset": 8979388,
               "length": 1283406
             },
             {
               "name": "001478.spz",
-              "offset": 16674928,
+              "offset": 10262794,
               "length": 1283334
             },
             {
               "name": "001479.spz",
-              "offset": 17958262,
+              "offset": 11546128,
               "length": 1283331
             }
           ]
@@ -360,61 +365,71 @@
               "name": "001454.spz",
               "offset": 8938948,
               "length": 2275462
-            },
-            {
-              "name": "001455.spz",
-              "offset": 11214410,
-              "length": 2274725
-            },
-            {
-              "name": "001456.spz",
-              "offset": 13489135,
-              "length": 2275263
-            },
-            {
-              "name": "001457.spz",
-              "offset": 15764398,
-              "length": 2275455
-            },
-            {
-              "name": "001458.spz",
-              "offset": 18039853,
-              "length": 2275860
-            },
-            {
-              "name": "001459.spz",
-              "offset": 20315713,
-              "length": 2276419
-            },
-            {
-              "name": "001460.spz",
-              "offset": 22592132,
-              "length": 2276607
-            },
-            {
-              "name": "001461.spz",
-              "offset": 24868739,
-              "length": 2276873
-            },
-            {
-              "name": "001462.spz",
-              "offset": 27145612,
-              "length": 2276845
-            },
-            {
-              "name": "001463.spz",
-              "offset": 29422457,
-              "length": 2276874
-            },
-            {
-              "name": "001464.spz",
-              "offset": 31699331,
-              "length": 2276705
             }
           ]
         },
         {
           "url": "res2/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001455.spz",
+              "offset": 0,
+              "length": 2274725
+            },
+            {
+              "name": "001456.spz",
+              "offset": 2274725,
+              "length": 2275263
+            },
+            {
+              "name": "001457.spz",
+              "offset": 4549988,
+              "length": 2275455
+            },
+            {
+              "name": "001458.spz",
+              "offset": 6825443,
+              "length": 2275860
+            },
+            {
+              "name": "001459.spz",
+              "offset": 9101303,
+              "length": 2276419
+            }
+          ]
+        },
+        {
+          "url": "res2/chunk_002.bin",
+          "frames": [
+            {
+              "name": "001460.spz",
+              "offset": 0,
+              "length": 2276607
+            },
+            {
+              "name": "001461.spz",
+              "offset": 2276607,
+              "length": 2276873
+            },
+            {
+              "name": "001462.spz",
+              "offset": 4553480,
+              "length": 2276845
+            },
+            {
+              "name": "001463.spz",
+              "offset": 6830325,
+              "length": 2276874
+            },
+            {
+              "name": "001464.spz",
+              "offset": 9107199,
+              "length": 2276705
+            }
+          ]
+        },
+        {
+          "url": "res2/chunk_003.bin",
           "frames": [
             {
               "name": "001465.spz",
@@ -440,55 +455,65 @@
               "name": "001469.spz",
               "offset": 9108316,
               "length": 2277234
-            },
+            }
+          ]
+        },
+        {
+          "url": "res2/chunk_004.bin",
+          "frames": [
             {
               "name": "001470.spz",
-              "offset": 11385550,
+              "offset": 0,
               "length": 2277517
             },
             {
               "name": "001471.spz",
-              "offset": 13663067,
+              "offset": 2277517,
               "length": 2277393
             },
             {
               "name": "001472.spz",
-              "offset": 15940460,
+              "offset": 4554910,
               "length": 2277331
             },
             {
               "name": "001473.spz",
-              "offset": 18217791,
+              "offset": 6832241,
               "length": 2277407
             },
             {
               "name": "001474.spz",
-              "offset": 20495198,
+              "offset": 9109648,
               "length": 2277804
-            },
+            }
+          ]
+        },
+        {
+          "url": "res2/chunk_005.bin",
+          "frames": [
             {
               "name": "001475.spz",
-              "offset": 22773002,
+              "offset": 0,
               "length": 2278177
             },
             {
               "name": "001476.spz",
-              "offset": 25051179,
+              "offset": 2278177,
               "length": 2278299
             },
             {
               "name": "001477.spz",
-              "offset": 27329478,
+              "offset": 4556476,
               "length": 2278327
             },
             {
               "name": "001478.spz",
-              "offset": 29607805,
+              "offset": 6834803,
               "length": 2278240
             },
             {
               "name": "001479.spz",
-              "offset": 31886045,
+              "offset": 9113043,
               "length": 2278207
             }
           ]
@@ -514,71 +539,91 @@
               "name": "001452.spz",
               "offset": 6954896,
               "length": 3597233
-            },
-            {
-              "name": "001453.spz",
-              "offset": 10552129,
-              "length": 3597029
-            },
-            {
-              "name": "001454.spz",
-              "offset": 14149158,
-              "length": 3596706
-            },
-            {
-              "name": "001455.spz",
-              "offset": 17745864,
-              "length": 3595596
-            },
-            {
-              "name": "001456.spz",
-              "offset": 21341460,
-              "length": 3595751
-            },
-            {
-              "name": "001457.spz",
-              "offset": 24937211,
-              "length": 3596893
-            },
-            {
-              "name": "001458.spz",
-              "offset": 28534104,
-              "length": 3597047
-            },
-            {
-              "name": "001459.spz",
-              "offset": 32131151,
-              "length": 3597427
-            },
-            {
-              "name": "001460.spz",
-              "offset": 35728578,
-              "length": 3597884
-            },
-            {
-              "name": "001461.spz",
-              "offset": 39326462,
-              "length": 3597857
-            },
-            {
-              "name": "001462.spz",
-              "offset": 42924319,
-              "length": 3598092
-            },
-            {
-              "name": "001463.spz",
-              "offset": 46522411,
-              "length": 3598207
-            },
-            {
-              "name": "001464.spz",
-              "offset": 50120618,
-              "length": 3597886
             }
           ]
         },
         {
           "url": "res1/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001453.spz",
+              "offset": 0,
+              "length": 3597029
+            },
+            {
+              "name": "001454.spz",
+              "offset": 3597029,
+              "length": 3596706
+            },
+            {
+              "name": "001455.spz",
+              "offset": 7193735,
+              "length": 3595596
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_002.bin",
+          "frames": [
+            {
+              "name": "001456.spz",
+              "offset": 0,
+              "length": 3595751
+            },
+            {
+              "name": "001457.spz",
+              "offset": 3595751,
+              "length": 3596893
+            },
+            {
+              "name": "001458.spz",
+              "offset": 7192644,
+              "length": 3597047
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_003.bin",
+          "frames": [
+            {
+              "name": "001459.spz",
+              "offset": 0,
+              "length": 3597427
+            },
+            {
+              "name": "001460.spz",
+              "offset": 3597427,
+              "length": 3597884
+            },
+            {
+              "name": "001461.spz",
+              "offset": 7195311,
+              "length": 3597857
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_004.bin",
+          "frames": [
+            {
+              "name": "001462.spz",
+              "offset": 0,
+              "length": 3598092
+            },
+            {
+              "name": "001463.spz",
+              "offset": 3598092,
+              "length": 3598207
+            },
+            {
+              "name": "001464.spz",
+              "offset": 7196299,
+              "length": 3597886
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_005.bin",
           "frames": [
             {
               "name": "001465.spz",
@@ -594,65 +639,85 @@
               "name": "001467.spz",
               "offset": 7195690,
               "length": 3598158
-            },
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_006.bin",
+          "frames": [
             {
               "name": "001468.spz",
-              "offset": 10793848,
+              "offset": 0,
               "length": 3598510
             },
             {
               "name": "001469.spz",
-              "offset": 14392358,
+              "offset": 3598510,
               "length": 3598459
             },
             {
               "name": "001470.spz",
-              "offset": 17990817,
+              "offset": 7196969,
               "length": 3598754
-            },
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_007.bin",
+          "frames": [
             {
               "name": "001471.spz",
-              "offset": 21589571,
+              "offset": 0,
               "length": 3598776
             },
             {
               "name": "001472.spz",
-              "offset": 25188347,
+              "offset": 3598776,
               "length": 3598668
             },
             {
               "name": "001473.spz",
-              "offset": 28787015,
+              "offset": 7197444,
               "length": 3598796
-            },
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_008.bin",
+          "frames": [
             {
               "name": "001474.spz",
-              "offset": 32385811,
+              "offset": 0,
               "length": 3598892
             },
             {
               "name": "001475.spz",
-              "offset": 35984703,
+              "offset": 3598892,
               "length": 3599131
             },
             {
               "name": "001476.spz",
-              "offset": 39583834,
+              "offset": 7198023,
               "length": 3599387
-            },
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_009.bin",
+          "frames": [
             {
               "name": "001477.spz",
-              "offset": 43183221,
+              "offset": 0,
               "length": 3599289
             },
             {
               "name": "001478.spz",
-              "offset": 46782510,
+              "offset": 3599289,
               "length": 3599283
             },
             {
               "name": "001479.spz",
-              "offset": 50381793,
+              "offset": 7198572,
               "length": 3599386
             }
           ]
