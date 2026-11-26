@@ -19,14 +19,16 @@ export const sceneCatalog = [
     autoplay: true,
     background: '#101719',
     sequence: {
+      manifestUrl: './data/redandblack-pages/manifest.json',
       baseUrl: './data/redandblack-pages/',
+      ext: 'spz',
       resolutions: ['res1', 'res2', 'res4', 'res8'],
       firstFrame: 1450,
       lastFrame: 1479,
       padding: 6,
       defaultResolution: 'res8',
       fps: 30,
-      // Keep 0 for already-oriented PLY. Change to -90 for unrotated DLGS output.
+      // Keep 0 for already-oriented PLY/SPZ. Change to -90 for unrotated DLGS output.
       rotationX: 0,
     },
   },

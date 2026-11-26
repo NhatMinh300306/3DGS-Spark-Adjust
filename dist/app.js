@@ -99,7 +99,9 @@ function renderSequenceState(state) {
     else if (state.switching && !state.ready) status('Đang tải frame đầu tiên…');
     else if (state.ready)
       status(
-        `${state.sourceName} · ${state.resolution} · ${state.playing ? 'đang phát' : 'tạm dừng'}`,
+        `${state.sourceName} · ${state.resolution} · ${
+          state.rebuffering ? 'đang nạp buffer…' : state.playing ? 'đang phát' : 'tạm dừng'
+        }`,
       );
   }
 }
@@ -132,17 +134,43 @@ async function selectScene(id, { startup = false, resolution, preserveNotice = f
   updateSceneUrl(resolution);
   if (item.type === 'sequence') {
     $('sequencePanel').open = true;
-    const available = await sequence.loadRemote(item.sequence, {
+    const seqOptions = {
       id,
       name: item.name,
       autoplay: item.autoplay,
-      resolution: item.sequence.resolutions.includes(resolution)
+      resolution: item.sequence?.resolutions?.includes(resolution)
         ? resolution
-        : item.sequence.defaultResolution,
-    });
-    if (ticket !== sceneSelection || sequence.state().sourceId !== id) return;
-    if (available) updateSceneUrl(sequence.state().resolution);
-    else if (startup) {
+        : item.sequence?.defaultResolution,
+    };
+    let available = false;
+    let manifestFound = false;
+    if (item.sequence?.manifestUrl) {
+      try {
+        available = await sequence.loadManifest(item.sequence.manifestUrl, {
+          ...seqOptions,
+          fps: item.sequence.fps,
+          rotationX: item.sequence.rotationX,
+        });
+        // loadManifest chỉ ném lỗi khi không tải/parse được manifest.json;
+        // nếu trả về false thì manifest đã tồn tại nhưng lỗi ở bước giải mã frame.
+        manifestFound = true;
+        if (available && $('seqBase')) $('seqBase').value = item.sequence.manifestUrl;
+      } catch (err) {
+        console.warn('Không tải được manifest chunked, thử tải từng file rời:', err);
+      }
+    }
+    if (!manifestFound && !available && ticket === sceneSelection && item.sequence?.baseUrl) {
+      try {
+        available = await sequence.loadRemote(item.sequence, seqOptions);
+      } catch (err) {
+        console.error(err);
+        available = false;
+      }
+    }
+    if (ticket !== sceneSelection || (available && sequence.state().sourceId !== id)) return;
+    if (available) {
+      updateSceneUrl(sequence.state().resolution);
+    } else if (startup && !manifestFound) {
       $('datasetNotice').hidden = false;
       $('datasetNotice').textContent =
         'Redandblack chưa sẵn sàng trên máy chủ này. Đang mở cảnh mẫu Butterfly; bạn vẫn có thể chọn các scene khác.';

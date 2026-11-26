@@ -1,786 +1,663 @@
 {
-  "version": 1,
-  "mode": "sequence",
-  "name": "redandblack",
-  "description": "Full Gaussian frames · imported from your training/reconstruction output",
-  "fps": 30.0,
-  "defaultQuality": "res8",
-  "qualities": [
-    {
-      "id": "res8",
-      "label": "res8"
+  "name": "Redandblack Chunked 3DGS",
+  "fps": 30,
+  "defaultResolution": "res8",
+  "resolutions": {
+    "res8": {
+      "chunks": [
+        {
+          "url": "res8/chunk_000.bin",
+          "frames": [
+            {
+              "name": "001450.spz",
+              "offset": 0,
+              "length": 711333
+            },
+            {
+              "name": "001451.spz",
+              "offset": 711333,
+              "length": 713443
+            },
+            {
+              "name": "001452.spz",
+              "offset": 1424776,
+              "length": 714973
+            },
+            {
+              "name": "001453.spz",
+              "offset": 2139749,
+              "length": 714640
+            },
+            {
+              "name": "001454.spz",
+              "offset": 2854389,
+              "length": 714416
+            },
+            {
+              "name": "001455.spz",
+              "offset": 3568805,
+              "length": 713936
+            },
+            {
+              "name": "001456.spz",
+              "offset": 4282741,
+              "length": 714122
+            },
+            {
+              "name": "001457.spz",
+              "offset": 4996863,
+              "length": 714324
+            },
+            {
+              "name": "001458.spz",
+              "offset": 5711187,
+              "length": 714520
+            },
+            {
+              "name": "001459.spz",
+              "offset": 6425707,
+              "length": 714700
+            },
+            {
+              "name": "001460.spz",
+              "offset": 7140407,
+              "length": 714520
+            },
+            {
+              "name": "001461.spz",
+              "offset": 7854927,
+              "length": 714521
+            },
+            {
+              "name": "001462.spz",
+              "offset": 8569448,
+              "length": 715076
+            },
+            {
+              "name": "001463.spz",
+              "offset": 9284524,
+              "length": 714851
+            },
+            {
+              "name": "001464.spz",
+              "offset": 9999375,
+              "length": 714935
+            }
+          ]
+        },
+        {
+          "url": "res8/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001465.spz",
+              "offset": 0,
+              "length": 714793
+            },
+            {
+              "name": "001466.spz",
+              "offset": 714793,
+              "length": 714752
+            },
+            {
+              "name": "001467.spz",
+              "offset": 1429545,
+              "length": 715720
+            },
+            {
+              "name": "001468.spz",
+              "offset": 2145265,
+              "length": 715223
+            },
+            {
+              "name": "001469.spz",
+              "offset": 2860488,
+              "length": 714923
+            },
+            {
+              "name": "001470.spz",
+              "offset": 3575411,
+              "length": 715131
+            },
+            {
+              "name": "001471.spz",
+              "offset": 4290542,
+              "length": 715277
+            },
+            {
+              "name": "001472.spz",
+              "offset": 5005819,
+              "length": 715161
+            },
+            {
+              "name": "001473.spz",
+              "offset": 5720980,
+              "length": 715701
+            },
+            {
+              "name": "001474.spz",
+              "offset": 6436681,
+              "length": 715398
+            },
+            {
+              "name": "001475.spz",
+              "offset": 7152079,
+              "length": 715448
+            },
+            {
+              "name": "001476.spz",
+              "offset": 7867527,
+              "length": 715420
+            },
+            {
+              "name": "001477.spz",
+              "offset": 8582947,
+              "length": 715233
+            },
+            {
+              "name": "001478.spz",
+              "offset": 9298180,
+              "length": 715188
+            },
+            {
+              "name": "001479.spz",
+              "offset": 10013368,
+              "length": 715264
+            }
+          ]
+        }
+      ]
     },
-    {
-      "id": "res4",
-      "label": "res4"
+    "res4": {
+      "chunks": [
+        {
+          "url": "res4/chunk_000.bin",
+          "frames": [
+            {
+              "name": "001450.spz",
+              "offset": 0,
+              "length": 1203761
+            },
+            {
+              "name": "001451.spz",
+              "offset": 1203761,
+              "length": 1279114
+            },
+            {
+              "name": "001452.spz",
+              "offset": 2482875,
+              "length": 1278970
+            },
+            {
+              "name": "001453.spz",
+              "offset": 3761845,
+              "length": 1279180
+            },
+            {
+              "name": "001454.spz",
+              "offset": 5041025,
+              "length": 1279241
+            },
+            {
+              "name": "001455.spz",
+              "offset": 6320266,
+              "length": 1278882
+            },
+            {
+              "name": "001456.spz",
+              "offset": 7599148,
+              "length": 1279184
+            },
+            {
+              "name": "001457.spz",
+              "offset": 8878332,
+              "length": 1279621
+            },
+            {
+              "name": "001458.spz",
+              "offset": 10157953,
+              "length": 1279869
+            },
+            {
+              "name": "001459.spz",
+              "offset": 11437822,
+              "length": 1280145
+            },
+            {
+              "name": "001460.spz",
+              "offset": 12717967,
+              "length": 1280335
+            },
+            {
+              "name": "001461.spz",
+              "offset": 13998302,
+              "length": 1282325
+            },
+            {
+              "name": "001462.spz",
+              "offset": 15280627,
+              "length": 1282330
+            },
+            {
+              "name": "001463.spz",
+              "offset": 16562957,
+              "length": 1282538
+            },
+            {
+              "name": "001464.spz",
+              "offset": 17845495,
+              "length": 1282347
+            }
+          ]
+        },
+        {
+          "url": "res4/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001465.spz",
+              "offset": 0,
+              "length": 1282309
+            },
+            {
+              "name": "001466.spz",
+              "offset": 1282309,
+              "length": 1282322
+            },
+            {
+              "name": "001467.spz",
+              "offset": 2564631,
+              "length": 1282295
+            },
+            {
+              "name": "001468.spz",
+              "offset": 3846926,
+              "length": 1282655
+            },
+            {
+              "name": "001469.spz",
+              "offset": 5129581,
+              "length": 1282553
+            },
+            {
+              "name": "001470.spz",
+              "offset": 6412134,
+              "length": 1282583
+            },
+            {
+              "name": "001471.spz",
+              "offset": 7694717,
+              "length": 1282593
+            },
+            {
+              "name": "001472.spz",
+              "offset": 8977310,
+              "length": 1282294
+            },
+            {
+              "name": "001473.spz",
+              "offset": 10259604,
+              "length": 1282554
+            },
+            {
+              "name": "001474.spz",
+              "offset": 11542158,
+              "length": 1282783
+            },
+            {
+              "name": "001475.spz",
+              "offset": 12824941,
+              "length": 1283299
+            },
+            {
+              "name": "001476.spz",
+              "offset": 14108240,
+              "length": 1283282
+            },
+            {
+              "name": "001477.spz",
+              "offset": 15391522,
+              "length": 1283406
+            },
+            {
+              "name": "001478.spz",
+              "offset": 16674928,
+              "length": 1283334
+            },
+            {
+              "name": "001479.spz",
+              "offset": 17958262,
+              "length": 1283331
+            }
+          ]
+        }
+      ]
     },
-    {
-      "id": "res2",
-      "label": "res2"
+    "res2": {
+      "chunks": [
+        {
+          "url": "res2/chunk_000.bin",
+          "frames": [
+            {
+              "name": "001450.spz",
+              "offset": 0,
+              "length": 2111606
+            },
+            {
+              "name": "001451.spz",
+              "offset": 2111606,
+              "length": 2275934
+            },
+            {
+              "name": "001452.spz",
+              "offset": 4387540,
+              "length": 2275718
+            },
+            {
+              "name": "001453.spz",
+              "offset": 6663258,
+              "length": 2275690
+            },
+            {
+              "name": "001454.spz",
+              "offset": 8938948,
+              "length": 2275462
+            },
+            {
+              "name": "001455.spz",
+              "offset": 11214410,
+              "length": 2274725
+            },
+            {
+              "name": "001456.spz",
+              "offset": 13489135,
+              "length": 2275263
+            },
+            {
+              "name": "001457.spz",
+              "offset": 15764398,
+              "length": 2275455
+            },
+            {
+              "name": "001458.spz",
+              "offset": 18039853,
+              "length": 2275860
+            },
+            {
+              "name": "001459.spz",
+              "offset": 20315713,
+              "length": 2276419
+            },
+            {
+              "name": "001460.spz",
+              "offset": 22592132,
+              "length": 2276607
+            },
+            {
+              "name": "001461.spz",
+              "offset": 24868739,
+              "length": 2276873
+            },
+            {
+              "name": "001462.spz",
+              "offset": 27145612,
+              "length": 2276845
+            },
+            {
+              "name": "001463.spz",
+              "offset": 29422457,
+              "length": 2276874
+            },
+            {
+              "name": "001464.spz",
+              "offset": 31699331,
+              "length": 2276705
+            }
+          ]
+        },
+        {
+          "url": "res2/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001465.spz",
+              "offset": 0,
+              "length": 2277077
+            },
+            {
+              "name": "001466.spz",
+              "offset": 2277077,
+              "length": 2276790
+            },
+            {
+              "name": "001467.spz",
+              "offset": 4553867,
+              "length": 2277136
+            },
+            {
+              "name": "001468.spz",
+              "offset": 6831003,
+              "length": 2277313
+            },
+            {
+              "name": "001469.spz",
+              "offset": 9108316,
+              "length": 2277234
+            },
+            {
+              "name": "001470.spz",
+              "offset": 11385550,
+              "length": 2277517
+            },
+            {
+              "name": "001471.spz",
+              "offset": 13663067,
+              "length": 2277393
+            },
+            {
+              "name": "001472.spz",
+              "offset": 15940460,
+              "length": 2277331
+            },
+            {
+              "name": "001473.spz",
+              "offset": 18217791,
+              "length": 2277407
+            },
+            {
+              "name": "001474.spz",
+              "offset": 20495198,
+              "length": 2277804
+            },
+            {
+              "name": "001475.spz",
+              "offset": 22773002,
+              "length": 2278177
+            },
+            {
+              "name": "001476.spz",
+              "offset": 25051179,
+              "length": 2278299
+            },
+            {
+              "name": "001477.spz",
+              "offset": 27329478,
+              "length": 2278327
+            },
+            {
+              "name": "001478.spz",
+              "offset": 29607805,
+              "length": 2278240
+            },
+            {
+              "name": "001479.spz",
+              "offset": 31886045,
+              "length": 2278207
+            }
+          ]
+        }
+      ]
     },
-    {
-      "id": "res1",
-      "label": "res1"
+    "res1": {
+      "chunks": [
+        {
+          "url": "res1/chunk_000.bin",
+          "frames": [
+            {
+              "name": "001450.spz",
+              "offset": 0,
+              "length": 3357354
+            },
+            {
+              "name": "001451.spz",
+              "offset": 3357354,
+              "length": 3597542
+            },
+            {
+              "name": "001452.spz",
+              "offset": 6954896,
+              "length": 3597233
+            },
+            {
+              "name": "001453.spz",
+              "offset": 10552129,
+              "length": 3597029
+            },
+            {
+              "name": "001454.spz",
+              "offset": 14149158,
+              "length": 3596706
+            },
+            {
+              "name": "001455.spz",
+              "offset": 17745864,
+              "length": 3595596
+            },
+            {
+              "name": "001456.spz",
+              "offset": 21341460,
+              "length": 3595751
+            },
+            {
+              "name": "001457.spz",
+              "offset": 24937211,
+              "length": 3596893
+            },
+            {
+              "name": "001458.spz",
+              "offset": 28534104,
+              "length": 3597047
+            },
+            {
+              "name": "001459.spz",
+              "offset": 32131151,
+              "length": 3597427
+            },
+            {
+              "name": "001460.spz",
+              "offset": 35728578,
+              "length": 3597884
+            },
+            {
+              "name": "001461.spz",
+              "offset": 39326462,
+              "length": 3597857
+            },
+            {
+              "name": "001462.spz",
+              "offset": 42924319,
+              "length": 3598092
+            },
+            {
+              "name": "001463.spz",
+              "offset": 46522411,
+              "length": 3598207
+            },
+            {
+              "name": "001464.spz",
+              "offset": 50120618,
+              "length": 3597886
+            }
+          ]
+        },
+        {
+          "url": "res1/chunk_001.bin",
+          "frames": [
+            {
+              "name": "001465.spz",
+              "offset": 0,
+              "length": 3597936
+            },
+            {
+              "name": "001466.spz",
+              "offset": 3597936,
+              "length": 3597754
+            },
+            {
+              "name": "001467.spz",
+              "offset": 7195690,
+              "length": 3598158
+            },
+            {
+              "name": "001468.spz",
+              "offset": 10793848,
+              "length": 3598510
+            },
+            {
+              "name": "001469.spz",
+              "offset": 14392358,
+              "length": 3598459
+            },
+            {
+              "name": "001470.spz",
+              "offset": 17990817,
+              "length": 3598754
+            },
+            {
+              "name": "001471.spz",
+              "offset": 21589571,
+              "length": 3598776
+            },
+            {
+              "name": "001472.spz",
+              "offset": 25188347,
+              "length": 3598668
+            },
+            {
+              "name": "001473.spz",
+              "offset": 28787015,
+              "length": 3598796
+            },
+            {
+              "name": "001474.spz",
+              "offset": 32385811,
+              "length": 3598892
+            },
+            {
+              "name": "001475.spz",
+              "offset": 35984703,
+              "length": 3599131
+            },
+            {
+              "name": "001476.spz",
+              "offset": 39583834,
+              "length": 3599387
+            },
+            {
+              "name": "001477.spz",
+              "offset": 43183221,
+              "length": 3599289
+            },
+            {
+              "name": "001478.spz",
+              "offset": 46782510,
+              "length": 3599283
+            },
+            {
+              "name": "001479.spz",
+              "offset": 50381793,
+              "length": 3599386
+            }
+          ]
+        }
+      ]
     }
-  ],
-  "transform": {
-    "rotationDegrees": [
-      -90.0,
-      0.0,
-      0.0
-    ],
-    "scale": 1
-  },
-  "frames": [
-    {
-      "id": 1450,
-      "assets": {
-        "res8": {
-          "url": "res8/001450.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001450.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001450.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001450.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1451,
-      "assets": {
-        "res8": {
-          "url": "res8/001451.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001451.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001451.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001451.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1452,
-      "assets": {
-        "res8": {
-          "url": "res8/001452.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001452.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001452.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001452.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1453,
-      "assets": {
-        "res8": {
-          "url": "res8/001453.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001453.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001453.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001453.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1454,
-      "assets": {
-        "res8": {
-          "url": "res8/001454.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001454.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001454.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001454.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1455,
-      "assets": {
-        "res8": {
-          "url": "res8/001455.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001455.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001455.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001455.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1456,
-      "assets": {
-        "res8": {
-          "url": "res8/001456.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001456.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001456.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001456.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1457,
-      "assets": {
-        "res8": {
-          "url": "res8/001457.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001457.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001457.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001457.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1458,
-      "assets": {
-        "res8": {
-          "url": "res8/001458.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001458.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001458.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001458.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1459,
-      "assets": {
-        "res8": {
-          "url": "res8/001459.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001459.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001459.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001459.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1460,
-      "assets": {
-        "res8": {
-          "url": "res8/001460.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001460.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001460.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001460.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1461,
-      "assets": {
-        "res8": {
-          "url": "res8/001461.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001461.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001461.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001461.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1462,
-      "assets": {
-        "res8": {
-          "url": "res8/001462.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001462.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001462.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001462.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1463,
-      "assets": {
-        "res8": {
-          "url": "res8/001463.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001463.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001463.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001463.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1464,
-      "assets": {
-        "res8": {
-          "url": "res8/001464.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001464.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001464.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001464.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1465,
-      "assets": {
-        "res8": {
-          "url": "res8/001465.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001465.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001465.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001465.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1466,
-      "assets": {
-        "res8": {
-          "url": "res8/001466.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001466.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001466.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001466.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1467,
-      "assets": {
-        "res8": {
-          "url": "res8/001467.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001467.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001467.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001467.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1468,
-      "assets": {
-        "res8": {
-          "url": "res8/001468.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001468.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001468.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001468.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1469,
-      "assets": {
-        "res8": {
-          "url": "res8/001469.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001469.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001469.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001469.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1470,
-      "assets": {
-        "res8": {
-          "url": "res8/001470.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001470.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001470.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001470.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1471,
-      "assets": {
-        "res8": {
-          "url": "res8/001471.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001471.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001471.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001471.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1472,
-      "assets": {
-        "res8": {
-          "url": "res8/001472.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001472.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001472.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001472.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1473,
-      "assets": {
-        "res8": {
-          "url": "res8/001473.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001473.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001473.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001473.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1474,
-      "assets": {
-        "res8": {
-          "url": "res8/001474.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001474.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001474.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001474.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1475,
-      "assets": {
-        "res8": {
-          "url": "res8/001475.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001475.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001475.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001475.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1476,
-      "assets": {
-        "res8": {
-          "url": "res8/001476.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001476.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001476.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001476.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1477,
-      "assets": {
-        "res8": {
-          "url": "res8/001477.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001477.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001477.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001477.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1478,
-      "assets": {
-        "res8": {
-          "url": "res8/001478.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001478.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001478.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001478.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    },
-    {
-      "id": 1479,
-      "assets": {
-        "res8": {
-          "url": "res8/001479.ply",
-          "format": "ply",
-          "bytes": 7281322
-        },
-        "res4": {
-          "url": "res4/001479.ply",
-          "format": "ply",
-          "bytes": 12712522
-        },
-        "res2": {
-          "url": "res2/001479.ply",
-          "format": "ply",
-          "bytes": 22168514
-        },
-        "res1": {
-          "url": "res1/001479.ply",
-          "format": "ply",
-          "bytes": 34545451
-        }
-      }
-    }
-  ]
+  }
 }

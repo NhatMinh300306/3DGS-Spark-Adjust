@@ -10,7 +10,7 @@
         "imports": {
           "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
           "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
-          "@sparkjsdev/spark": "https://sparkjs.dev/releases/spark/2.3.1/spark.module.js"
+          "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@latest/dist/spark.module.js"
         }
       }
     </script>
@@ -23,7 +23,7 @@
         <small>/ Spatial streaming</small>
       </a>
       <div class="headlinks">
-        <span class="pill">Spark 2.3.1 · WebGL2</span>
+        <span class="pill">Spark Latest · WebGL2</span>
         <a href="source.zip" download>↓ Source code</a>
         <button id="help">Hướng dẫn</button>
       </div>
@@ -82,7 +82,7 @@
         <p id="datasetNotice" class="dataset-notice" role="status" hidden></p>
         <div class="panel-title">
           <span class="eyebrow">WORKSPACE</span>
-          <h2>Scene & quality</h2>
+          <h2>Scene &amp; quality</h2>
           <span class="live">● Live renderer</span>
         </div>
         <details>
@@ -129,14 +129,14 @@
         <details open id="sequencePanel">
           <summary>
             ▶
-            <b>Dynamic · chuỗi PLY</b>
+            <b>Dynamic · chuỗi 3DGS</b>
           </summary>
           <p class="hint">
             Chọn Redandblack trong danh sách scene để phát dữ liệu có sẵn. Các tùy chọn dưới đây cho
             phép mở thêm chuỗi riêng.
           </p>
           <details>
-            <summary>Nhập chuỗi PLY khác</summary>
+            <summary>Nhập chuỗi 3DGS khác</summary>
             <label class="file-button">
               ＋ Chọn thư mục redandblack-pages
               <input id="seqFolder" type="file" webkitdirectory multiple />
@@ -153,13 +153,13 @@
               <option>res1</option>
             </select>
             <label class="file-button">
-              ＋ Chọn nhiều PLY cho resolution này
-              <input id="seqFiles" type="file" accept=".ply" multiple />
+              ＋ Chọn nhiều SPZ/PLY cho resolution này
+              <input id="seqFiles" type="file" accept=".spz,.ply,.splat,.ksplat,.sog" multiple />
             </label>
             <details>
               <summary>Mở chuỗi qua URL</summary>
-              <label for="seqBase">Thư mục chứa res1/res2/res4/res8</label>
-              <input id="seqBase" type="url" value="./data/redandblack-pages/" />
+              <label for="seqBase">URL manifest.json hoặc thư mục chứa res1..res8</label>
+              <input id="seqBase" type="text" value="./data/redandblack-pages/manifest.json" />
               <div class="row">
                 <div>
                   <label for="seqStart">Frame đầu</label>
@@ -172,8 +172,8 @@
               </div>
               <button id="seqRemote" class="wide">Mở bộ dữ liệu từ URL</button>
               <p class="hint">
-                Mẫu đường dẫn: res8/001450.ply. Dùng thư mục data có sẵn của bạn, không cần đổi tên
-                hoặc manifest.
+                Hỗ trợ trực tiếp file <code>manifest.json</code> đã gộp chunk hoặc thư mục chứa
+                <code>res8/001450.spz</code>.
               </p>
             </details>
           </details>
@@ -200,8 +200,18 @@
               <input id="seqFPS" type="number" min="1" max="60" value="30" />
             </div>
             <div>
-              <label for="seqBuffer">Buffer (frame)</label>
-              <input id="seqBuffer" type="number" min="2" max="10" value="4" />
+              <label for="seqBuffer">Nạp trước (frame)</label>
+              <input id="seqBuffer" type="number" min="4" max="60" value="16" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="seqFetchConc">Luồng tải</label>
+              <input id="seqFetchConc" type="number" min="1" max="16" value="8" />
+            </div>
+            <div>
+              <label for="seqBudget">Cache tối đa (MB)</label>
+              <input id="seqBudget" type="number" min="64" max="4096" step="64" value="512" />
             </div>
           </div>
           <label>
@@ -213,15 +223,14 @@
           <p id="seqStatus" role="status">Đang mở scene mặc định…</p>
           <p id="seqStats" class="hint"></p>
           <p class="hint">
-            Chỉ một frame của chuỗi hiển thị mỗi lúc. Chờ nếu frame tiếp theo chưa sẵn sàng; FPS mục
-            tiêu không phải cam kết tốc độ. PLY động không dựng LoD mỗi frame. Nếu nhân vật nằm
-            ngang, thử X = −90°.
+            Chỉ một frame hiển thị mỗi lúc; các frame đã decode được giữ trong cache theo giới hạn
+            MB để lặp mượt ở 30 FPS. Nếu nhân vật nằm ngang, thử X = −90°.
           </p>
         </details>
         <details>
           <summary>
             02
-            <b>LoD & foveation</b>
+            <b>LoD &amp; foveation</b>
           </summary>
           <label>
             Ngân sách splat
@@ -251,7 +260,7 @@
         <details>
           <summary>
             03
-            <b>Hình ảnh & điều khiển</b>
+            <b>Hình ảnh &amp; điều khiển</b>
           </summary>
           <label>
             Độ phân giải render
@@ -328,8 +337,8 @@
       </p>
       <p>
         Để xuất bản Redandblack, giữ cấu trúc
-        <code>dist/data/redandblack-pages/res8/001450.ply</code>
-        và các thư mục res1/res2/res4. Chạy
+        <code>dist/data/redandblack-pages/manifest.json</code>
+        và các file <code>chunk_*.bin</code> trong res1/res2/res4/res8. Chạy
         <code>py prepare_pages.py</code>
         để chép cả web và dữ liệu sang
         <code>docs</code>
@@ -359,8 +368,8 @@ npm run build-lod -- scene.ply --quality --rad-chunked</pre
         ngoài thuộc tác giả được ghi trên khung nhìn, có thể thay đổi hoặc ngừng hoạt động.
       </p>
       <p>
-        Bản này là viewer không gian. Đã hỗ trợ phát chuỗi PLY với buffer giới hạn và chọn
-        resolution. Chưa tích hợp codec CAGS hoặc ABR/DASH.
+        Bản này là viewer không gian. Đã hỗ trợ phát chuỗi 3DGS chunked (.spz/.bin) với bộ đệm
+        cache theo ngân sách bộ nhớ và chọn resolution.
       </p>
       <a href="README.md" target="_blank">Đọc README kỹ thuật →</a>
     </dialog>
