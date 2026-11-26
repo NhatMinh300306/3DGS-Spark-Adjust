@@ -388,7 +388,7 @@ export function initSequence({
     pumpQueues();
   }
 
-  function startChunkFetch(entry, session) {
+function startChunkFetch(entry, session) {
     const url = entry.chunkUrl;
     if (chunkCache.has(url)) {
       ingestChunkBuffer(entry.chunkFrames, chunkCache.get(url), 0, 0);
@@ -404,11 +404,89 @@ export function initSequence({
         if (!response.ok) throw new Error(`HTTP ${response.status} — ${url}`);
         const fetchMs = clock() - t0;
         const t1 = clock();
-        const chunkBuffer = await response.arrayBuffer();
-        const bodyMs = clock() - t1;
-        if (session !== generation || activeChunks.get(url) !== job) return;
-        rememberChunk(url, chunkBuffer);
-        ingestChunkBuffer(entry.chunkFrames, chunkBuffer, fetchMs, bodyMs);
+
+        const sortedFrames = [...entry.chunkFrames].sort((a, b) => a.offset - b.offset);
+        const totalBytes = sortedFrames.reduce(
+          (max, f) => Math.max(max, f.offset + f.length),
+          0,
+        );
+
+        let fullBuffer;
+        if (response.body?.getReader && totalBytes > 0) {
+          const reader = response.body.getReader();
+          const chunkBytes = new Uint8Array(totalBytes);
+          let received = 0;
+          let nextFrameIdx = 0;
+          let frameStart = t1;
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (session !== generation || activeChunks.get(url) !== job) {
+              reader.cancel().catch(() => {});
+              return;
+            }
+            if (done) break;
+            if (value?.byteLength) {
+              const room = totalBytes - received;
+              if (room > 0) {
+                chunkBytes.set(
+                  value.byteLength <= room ? value : value.subarray(0, room),
+                  received,
+                );
+                received += Math.min(value.byteLength, room);
+              }
+            }
+
+            // Cắt và đưa đi decode ngay lập tức mỗi khi đủ byte của 1 frame
+            let queuedAny = false;
+            const now = clock();
+            while (
+              nextFrameIdx < sortedFrames.length &&
+              received >= sortedFrames[nextFrameIdx].offset + sortedFrames[nextFrameIdx].length
+            ) {
+              const f = sortedFrames[nextFrameIdx];
+              nextFrameIdx += 1;
+              if (
+                plan.has(f.index) &&
+                !cache.has(f.index) &&
+                !rawBuffers.has(f.index) &&
+                !activeDecodes.has(f.index)
+              ) {
+                const slice = chunkBytes.slice(f.offset, f.offset + f.length).buffer;
+                const rec = {
+                  index: f.index,
+                  bytes: slice.byteLength,
+                  fetchWaitMs: Math.max(0, t0 - (queuedAt.fetch.get(f.index) ?? t0)),
+                  fetchMs: nextFrameIdx === 1 ? fetchMs : 0,
+                  bodyMs: now - frameStart,
+                  initWaitMs: 0,
+                  initMs: 0,
+                };
+                queuedAt.fetch.delete(f.index);
+                rawBuffers.set(f.index, { bytes: slice, rec });
+                if (!decodeQueue.includes(f.index)) {
+                  decodeQueue.push(f.index);
+                  queuedAt.decode.set(f.index, now);
+                }
+                queuedAny = true;
+                frameStart = now;
+              }
+            }
+            if (queuedAny) {
+              sortQueues();
+              pumpQueues();
+            }
+          }
+          fullBuffer = chunkBytes.buffer;
+        } else {
+          fullBuffer = await response.arrayBuffer();
+          if (session !== generation || activeChunks.get(url) !== job) return;
+          ingestChunkBuffer(entry.chunkFrames, fullBuffer, fetchMs, clock() - t1);
+        }
+
+        rememberChunk(url, fullBuffer);
+        // Quét lại 1 lần cuối phòng trường hợp plan vừa trượt sang các frame sau trong lúc đang stream
+        ingestChunkBuffer(entry.chunkFrames, fullBuffer, 0, 0);
       } catch (cause) {
         if (session !== generation || activeChunks.get(url) !== job || job.ac.signal.aborted) {
           return;
@@ -529,14 +607,28 @@ export function initSequence({
 
   function pumpQueues() {
     const session = generation;
-    while (activeFetches.size + activeChunks.size < fetchConcurrency() && fetchQueue.length) {
-      const i = fetchQueue.shift();
+    while (fetchQueue.length) {
+      const i = fetchQueue[0];
       if (cache.has(i) || rawBuffers.has(i) || activeFetches.has(i) || activeDecodes.has(i)) {
+        fetchQueue.shift();
         continue;
       }
       const entry = frames()[i];
-      if (!entry) continue;
-      if (entry.chunkUrl && activeChunks.has(entry.chunkUrl)) continue;
+      if (!entry) {
+        fetchQueue.shift();
+        continue;
+      }
+      if (entry.chunkUrl) {
+        if (activeChunks.has(entry.chunkUrl)) {
+          fetchQueue.shift();
+          continue;
+        }
+        // Dồn 100% băng thông tải xong chunk hiện tại trước khi gọi chunk kế tiếp
+        if (!chunkCache.has(entry.chunkUrl) && activeChunks.size >= 1) break;
+      } else if (activeFetches.size + activeChunks.size >= fetchConcurrency()) {
+        break;
+      }
+      fetchQueue.shift();
       startFetch(i, session);
     }
 
