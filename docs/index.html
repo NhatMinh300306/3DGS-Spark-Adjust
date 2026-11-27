@@ -5,6 +5,101 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Splat Lab · Scene gallery &amp; dynamic 3DGS</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      html,
+      body {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        background: #101719 !important;
+      }
+
+      /* Ẩn vĩnh viễn header, dialog và mọi dòng chữ/HUD đè trên khung cảnh */
+      header,
+      dialog,
+      #viewport *:not(canvas):not(:has(canvas)) {
+        display: none !important;
+      }
+
+      /* Khung cảnh 3D luôn bung hết 100% màn hình */
+      main,
+      #viewport {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      #viewport canvas {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* Thanh công cụ ẩn mặc định, chỉ trượt ra khi bấm ô vuông */
+      aside {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        width: 340px !important;
+        max-width: calc(100vw - 60px) !important;
+        height: 100vh !important;
+        overflow-y: auto !important;
+        z-index: 900 !important;
+        transform: translateX(100%) !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: transform 0.2s ease, visibility 0.2s ease !important;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45) !important;
+      }
+
+      body.panel-open aside {
+        transform: translateX(0) !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+      }
+
+      /* Ô vuông duy nhất trên màn hình để mở/đóng thanh công cụ */
+      #drawerToggle {
+        position: fixed !important;
+        top: 14px !important;
+        right: 14px !important;
+        z-index: 1000 !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 6px !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        background: rgba(16, 23, 25, 0.72) !important;
+        color: #eef4f6 !important;
+        font-size: 18px !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        backdrop-filter: blur(6px);
+        transition: right 0.2s ease, background 0.15s ease !important;
+      }
+
+      #drawerToggle:hover {
+        background: rgba(30, 44, 49, 0.92) !important;
+      }
+
+      body.panel-open #drawerToggle {
+        right: calc(min(340px, 100vw - 60px) + 12px) !important;
+      }
+    </style>
     <script type="importmap">
       {
         "imports": {
@@ -16,6 +111,15 @@
     </script>
   </head>
   <body>
+    <button
+      id="drawerToggle"
+      type="button"
+      title="Mở/đóng thanh công cụ"
+      aria-label="Mở/đóng thanh công cụ"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
     <header>
       <a class="brand" href="./">
         <span class="mark">✳</span>
@@ -373,6 +477,14 @@ npm run build-lod -- scene.ply --quality --rad-chunked</pre
       </p>
       <a href="README.md" target="_blank">Đọc README kỹ thuật →</a>
     </dialog>
+    <script>
+      const drawerToggle = document.getElementById('drawerToggle');
+      drawerToggle.addEventListener('click', () => {
+        const opened = document.body.classList.toggle('panel-open');
+        drawerToggle.textContent = opened ? '✕' : '☰';
+        drawerToggle.setAttribute('aria-expanded', String(opened));
+      });
+    </script>
     <script type="module">
       import('./app.js').catch((error) => {
         document.querySelector('#message').textContent =
