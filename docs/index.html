@@ -5,45 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Splat Lab · Scene gallery &amp; dynamic 3DGS</title>
     <link rel="stylesheet" href="style.css" />
-    <style>
-      html:has(body.minimal-mode),
-      body.minimal-mode {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        overflow: hidden !important;
-        display: block !important;
-        background: #101719 !important;
-      }
-
-      body.minimal-mode header,
-      body.minimal-mode aside,
-      body.minimal-mode dialog,
-      body.minimal-mode #viewport *:not(canvas):not(:has(canvas)) {
-        display: none !important;
-      }
-
-      body.minimal-mode main,
-      body.minimal-mode #viewport {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: block !important;
-        border: none !important;
-        border-radius: 0 !important;
-      }
-
-      body.minimal-mode #viewport canvas {
-        display: block !important;
-        width: 100% !important;
-        height: 100% !important;
-      }
-    </style>
     <script type="importmap">
       {
         "imports": {
@@ -54,7 +15,7 @@
       }
     </script>
   </head>
-  <body class="minimal-mode">
+  <body>
     <header>
       <a class="brand" href="./">
         <span class="mark">✳</span>
@@ -412,16 +373,6 @@ npm run build-lod -- scene.ply --quality --rad-chunked</pre
       </p>
       <a href="README.md" target="_blank">Đọc README kỹ thuật →</a>
     </dialog>
-    <script>
-      window.addEventListener('keydown', (e) => {
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        if (e.key === 'h' || e.key === 'H') {
-          document.body.classList.toggle('minimal-mode');
-          window.dispatchEvent(new Event('resize'));
-        }
-      });
-    </script>
     <script type="module">
       import('./app.js').catch((error) => {
         document.querySelector('#message').textContent =
